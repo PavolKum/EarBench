@@ -43,3 +43,33 @@ The label audit checks whether each X waveform is closer in mean squared sample 
 One run per listener, related recordings, shared orders and 24 kHz mono input limit generalization. There is no matched human cohort. No hearing age, clinical inference, Bluetooth claim or universal transparency threshold follows. A stronger replication would predeclare inclusion rules, rotate order independently across runs, hold out recordings, confirm input delivery in every session and report results per run.
 
 The original recordings, keys and individual responses remain private. Public aggregate tables support arithmetic checks. Exact replay and independent rescoring of the original answers require the private material. The supplied generator builds a new pack using the same design with a fresh seed.
+
+## Human listening reference
+
+The human figures come from one listener’s three saved A/B sessions on 15 March 2026. The external references below provide context only. No population average or hearing age was estimated.
+
+### How the listener was tested
+
+Each round played two versions of the same passage in random order. The listener chose the lossless source, could replay the pair, and received feedback immediately. Each session stepped through ten AAC targets in ascending order. The three overlapping passages from one song began at 13, 15 and 17 seconds and lasted 10, 10 and 5 seconds respectively. The sessions scored 8, 9 and 6 out of 10. The player used 44.1 kHz output and 30 ms fades. The logs do not establish the playback device or Bluetooth codec. The surviving five-second AAC files were about 16 ms longer than the reference. Level matching was not enforced.
+
+| Target kbps | 64 | 80 | 96 | 112 | 128 | 160 | 192 | 224 | 256 | 320 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Correct out of 3 | 3 | 3 | 3 | 2 | 3 | 2 | 2 | 2 | 2 | 1 |
+
+Across all ten rates the listener scored **23/30**. The chart uses only the four rates shared with the earlier AI A/B pilot. One human answer moves a point by 33 percentage points. Lines connect observations and do not estimate a threshold.
+
+### Which model results are comparable?
+
+| Pick the original | 64 | 80 | 96 | 112 | Shared total |
+|---|---:|---:|---:|---:|---:|
+| Human | 3/3 | 3/3 | 3/3 | 2/3 | 11/12 |
+| Astra | 25/32 | 21/32 | 20/32 | 21/32 | 87/128 |
+| Neon | 18/32 | 18/32 | 21/32 | 17/32 | 74/128 |
+
+The December A/B pilot used four three-second excerpts per recording across eight recordings, at 24 kHz mono. The task was the same, but the material, playback and repetition differed. The main ABX score asks which source matches a third clip and excludes the human data. Both tasks have a 50% guessing baseline. There was no matched human ABX group.
+
+### Further reading
+
+- [ITU-R BS.1116](https://www.itu.int/rec/R-REC-BS.1116/en) describes controlled listening tests for subtle audio impairments. This informal pilot did not follow that standard.
+- [Martin et al., AES Convention 141, paper 9653 (2016)](https://aes.org/publications/elibrary-page/?id=18457) studied a different MP3 task and discussed experience, genre and age as potential influences.
+- [ISO 7029:2017](https://www.iso.org/standard/42916.html) describes age-related hearing thresholds by frequency. These do not convert AAC matching accuracy into years.

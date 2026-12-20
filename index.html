@@ -13,19 +13,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @media(max-width:480px){.edition{display:none}}
-*{box-sizing:border-box}body{margin:0;background:#0D0D0F;color:#F3EEE3;font:17px/1.45 Arial,sans-serif;--a:#FFC21A;--n:#FF2E7E;--mut:#C7C2B9}
+*{box-sizing:border-box}body{margin:0;background:#19213B;color:#F3EEE3;font:17px/1.45 Arial,sans-serif;--a:#FFC21A;--n:#FF2E7E;--mut:#C7C2B9}
 main{width:min(1120px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header,footer{padding:24px 0}small,header,footer,.label{font: bold 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
 header b{font:900 24px Arial;letter-spacing:-1.6px;text-transform:none}header b:before{content:'◍';color:var(--a);margin-right:8px}
-section{padding:44px 0;border-top:1px solid #393735}h1,h2,p{margin:0}h1,h2{font-size:clamp(38px,6vw,78px);letter-spacing:-.05em;line-height:.96;font-weight:900}h2{font-size:clamp(32px,4vw,48px)}
-#hero{color:#0D0D0F;isolation:isolate;position:relative;overflow:hidden;padding:clamp(22px,4vw,56px);background:#FFC21A;border:none;border-radius:22px}
-#art{position:absolute;height:135%;right:-18%;top:-19%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+section{padding:44px 0;border-top:1px solid #394462}h1,h2,p{margin:0}h1,h2{font-size:clamp(38px,6vw,78px);letter-spacing:-.05em;line-height:.96;font-weight:900}h2{font-size:clamp(32px,4vw,48px)}
+#hero{color:#19213B;isolation:isolate;position:relative;overflow:hidden;padding:clamp(22px,4vw,56px);background:#FFC21A;border:none;border-radius:22px}
+#art{position:absolute;height:135%;right:-18%;top:-19%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 38%)}
 #hero p{max-width:49%;font-size:clamp(16px,1.8vw,22px);line-height:1.28}
 #score{font-weight:900;letter-spacing:-.058em;font-size:clamp(98px,15vw,184px);line-height:1.05;color:#FF2E7E;margin-left:-.055em}
 #score span{font-size:.52em;letter-spacing:-.06em;margin-left:.06em}
-button{color:inherit;background:transparent;border:1px solid #0D0D0F;font:inherit;font-weight:bold;cursor:pointer;border-radius:40px;padding:10px 19px;transition:background .18s,transform .18s}
-button:hover{background:#ffffff24}button:active{transform:scale(.97)}button[aria-pressed=true]{background:#0D0D0F;border-color:transparent;color:#FFC21A}
-nav{position:relative;z-index:2;display:flex;gap:8px;margin:26px 0 6px}#hero small{display:block;color:#0D0D0F;margin-top:22px}
+button{color:inherit;background:transparent;border:1px solid #19213B;font:inherit;font-weight:bold;cursor:pointer;border-radius:40px;padding:10px 19px;transition:background .18s,transform .18s}
+button:hover{background:#ffffff24}button:active{transform:scale(.97)}button[aria-pressed=true]{background:#19213B;border-color:transparent;color:#FFC21A}
+nav{width:fit-content;max-width:100%;position:relative;z-index:2;display:flex;gap:8px;margin:26px 0 6px}#hero small{display:block;color:#19213B;margin-top:22px}
 #chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;margin:32px 0 12px 26px;height:254px}
 #plot{position:absolute;inset:0;width:100%;height:220px;overflow:visible;pointer-events:none}
 #plot .series{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -34,36 +34,37 @@ nav{position:relative;z-index:2;display:flex;gap:8px;margin:26px 0 6px}#hero sma
 .rate:hover{background:#ffffff08}
 .rate[aria-pressed=true]{background:transparent;color:var(--a);font-weight:bold}
 .rate[aria-pressed=true]:before{content:'';position:absolute;top:-5px;height:230px;border-left:1px solid #ffffff50}
-.rate i{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #0D0D0F;transform:translateY(-50%);display:none}
+.rate i{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #19213B;transform:translateY(-50%);display:none}
 .rate[aria-pressed=true] i{display:block}
 @media(max-width:500px){#plot .series{stroke-width:2.2}.rate i{width:8px;height:8px}}
 p.note,footer,small{color:var(--mut)}.note{margin-top:14px;max-width:72ch}
 #readout{font-weight:bold;font-size:clamp(16px,2.4vw,24px);margin-top:22px}
-details{border-bottom:1px solid #393735}summary{cursor:pointer;padding:18px 0;font-weight:bold}summary:hover,a{color:var(--a)}details p{max-width:70ch;color:#DAD5CB;padding-bottom:22px}
+details{border-bottom:1px solid #394462}summary{cursor:pointer;padding:18px 0;font-weight:bold}summary:hover,a{color:var(--a)}details p{max-width:70ch;color:#DAD5CB;padding-bottom:22px}
 @media(max-width:750px){#art{height:94%;right:-39%;top:-4%;opacity:.68}#hero p{max-width:74%;text-shadow:none}#hero small{font-size:10px}header{font-size:10px}header b{font-size:20px}.rate{font-size:clamp(10px,2.8vw,11px)}nav button{padding:9px 14px;font-size:15px}.row{align-items:start;flex-direction:column}section{padding:30px 0}}
 @media(max-width:500px){#art{height:76%;right:-52%;top:6%;opacity:.52}#hero p{max-width:96%}header{letter-spacing:0}#chart{margin-top:16px}footer{font-size:10px}}
 body{--h:#F3EEE3}nav{flex-wrap:wrap}#caption{min-height:3.85em}
 #readout{display:flex;flex-wrap:wrap;gap:5px 20px}
-footer{flex-wrap:wrap} #hero small{margin-top:7px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:16px;text-align:right;padding:10px 6px;border-bottom:1px solid #393735}th:first-child{text-align:left}
-#results{padding-top:14px}.num{font-weight:bold;font-size:1.2em}.hero-tag{font-size:12px;letter-spacing:.1em;color:#0D0D0F;font-weight:bold;margin-bottom:15px}
+footer{flex-wrap:wrap} #hero small{margin-top:7px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:16px;text-align:right;padding:10px 6px;border-bottom:1px solid #394462}th:first-child{text-align:left}
+#results{padding-top:14px}.num{font-weight:bold;font-size:1.2em}.hero-tag{font-size:12px;letter-spacing:.1em;color:#19213B;font-weight:bold;margin-bottom:15px}
 @media(max-width:750px){#art{right:-45%;height:86%}#hero p{max-width:85%}#caption{min-height:4em}}
 @media(max-width:500px){#art{top:-12%;height:75%;right:-54%;opacity:.48;mask-image:linear-gradient(90deg,transparent,#000 66%)}nav{gap:5px}nav button{padding:9px 10px;font-size:14px}#hero p{max-width:100%}#readout{gap:5px 12px;font-size:14px}#readout b{width:100%}th,td{font-size:14px;padding:9px 3px}#hero{padding:20px}#score{font-size:clamp(78px,23vw,110px)}}
 #hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#FFC21A 52%,#FFC21Ae6 54%,transparent 65%);pointer-events:none}
 @media(max-width:900px){#hero::before{background:linear-gradient(90deg,#FFC21A 53%,#FFC21Ae8 55%,transparent 75%)}}
 @media(max-width:500px){#hero::before{background:linear-gradient(90deg,#FFC21A 30%,transparent 98%)}}
 @media(max-width:365px){h1{font-size:32px}.hero-tag{font-size:10px}#art{opacity:.3}}
-#score span{color:#0D0D0F} @media(max-width:666px){#score{font-size:100px}}@media(max-width:365px){#score{font-size:78px;color:#0D0D0F}} nav button:hover:not([aria-pressed=true]){background:#0D0D0F18} nav button:focus-visible{outline:3px solid #0D0D0F;outline-offset:3px}</style>
-<main><header><b>EarBench</b><span style="display:flex;align-items:center;gap:18px"><span class="edition">01 / AAC · 19 DEC 2026</span><a id="repo" href="https://github.com/PavolKum/EarBench">GitHub ↗</a></span></header>
+#score span{color:#19213B} @media(max-width:666px){#score{font-size:100px}}@media(max-width:365px){#score{font-size:78px;color:#19213B}} nav button:hover:not([aria-pressed=true]){background:#19213B18} nav button:focus-visible{outline:3px solid #19213B;outline-offset:3px}.sound{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.sound button,.switch{font:bold 13px Arial;padding:9px 13px;border:1px solid currentColor;border-radius:30px;background:transparent;color:inherit;cursor:pointer;text-decoration:none}.sound button:hover,.switch:hover{background:#ffffff20}.sound button:disabled{opacity:.65}.sound button[hidden]{display:none}@media(max-width:500px){.sound button,.switch{font-size:12px;padding:8px 10px}} #hero .sound{margin-top:16px} #hero .sound button{color:#19213B;background:#FFC21A} #hero .sound button:hover{background:#ffda70} #hero .sound{position:relative} header .switch{text-transform:none;letter-spacing:0} @media(max-width:750px){.edition{display:none}}</style>
+<main><header><b>EarBench</b><span style="display:flex;align-items:center;gap:18px"><a class="switch" href="wrapped.html">Dot story ↗</a><span class="edition">01 / AAC · 19 DEC 2026</span><a id="repo" href="https://github.com/PavolKum/EarBench">GitHub ↗</a></span></header>
 <section id="hero"><svg id="art" viewBox="-320 -320 640 640" aria-hidden="true"></svg>
-<div class="hero-tag">AI MODEL BENCHMARK / 01</div><h1>Can AI hear<br>compression?</h1>
-<nav aria-label="Completed ABX runs"><button id="astra">Astra</button><button id="neon">Neon</button><button id="hydrogen">Hydrogen</button></nav>
+<div class="hero-tag">AI MODEL BENCHMARK / 01</div><h1>Can you hear<br>what AI hears?</h1>
+<p style="margin-top:24px">One song, two versions. Could you pick the original?</p>
+<nav aria-label="Listening results"><button id="human">Human</button><button id="astra">Astra</button><button id="neon">Neon</button><button id="hydrogen">Hydrogen</button></nav>
 <div aria-live="polite"><div id="score"></div><p id="caption"></p></div>
-<small>Blind matching accuracy · Chance 50%</small></section>
+<small>Blind matching accuracy · Chance 50%</small><div class="sound"><button id="motion"></button></div></section>
 <section style="border:0"><div class="row"><h2>Where it gets hard</h2><small>Correct out of 64 · AAC kbps</small></div>
 <p class="note">Select a bitrate. The dashed line marks 32 correct guesses out of 64.</p>
 <div id="chart" role="group" aria-label="Matches per bitrate"></div><div id="readout" aria-live="polite"></div>
 <p class="note">At 32 kbps, Astra matched every clip. Across 112–192 kbps it matched 150 out of 320. Guessing would average 160.</p>
-<p class="note"><strong>Human reference</strong> · In a separate A/B test on one song, one listener picked the lossless clip <strong>23 of 30</strong> times. Chance predicts 15.</p></section>
+<p class="note"><strong>Human reference</strong> · In a separate A/B test on one song, one listener picked the lossless clip <strong>23 of 30</strong> times. Chance predicts 15. <button class="methodLink">Method &amp; sources</button></p></section>
 <section><h2>Check the pattern</h2>
 <p class="note">How often did the listener switch between A and B? The hidden answer switched 412 times in 799 transitions. A habit of alternating can obscure what a listener can hear.</p>
 <div id="results" class="tablewrap"><table><thead><tr><th>Session</th><th>Matches</th><th>Accuracy</th><th>Switches</th></tr></thead><tbody id="lines"></tbody></table></div>
@@ -102,9 +103,10 @@ el('lines').insertAdjacentHTML('beforeend','<tr><th>Helium</th><td>Missing</td><
 function choose(name){
  const d=data.models[name],a=name==='astra',color='#FF2E7E';
  el('hero').style.setProperty('--accent',color);
- for(const id of names) el(id).setAttribute('aria-pressed',id===name);
+ el('human').setAttribute('aria-pressed','false');el('score').hidden=false;el('hero').querySelector('small').textContent='Blind matching accuracy · Chance 50%';for(const id of names) el(id).setAttribute('aria-pressed',id===name);
  el('score').innerHTML=d.accuracy+'<span>%</span>';
  el('caption').textContent=el(name).textContent+' matched '+d.correct+' of 768 clips. '+({astra:'That’s 123 more than chance predicts.',neon:'48 of its 56 extra matches came at 32–40 kbps.',hydrogen:'That’s seven above chance, with frequent A/B alternation.'})[name];
+ if(el('art').childElementCount)return;
  let art='';
  for(let j=0;j<68;j++){
  let path='';
@@ -112,13 +114,51 @@ function choose(name){
  const t=k*Math.PI/120,r=42+j*3.1+(13+j*.34)*Math.cos(5*t+j*.038)+9*Math.sin(3*t-j*.075);
  path+=(k?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1);
  }
- art+='<path d="'+path+'Z" fill="none" stroke="'+(j%16<3?color:'#0D0D0F')+'" stroke-width="'+(j%16<3?2.6:1.3)+'"/>';
+ art+='<path d="'+path+'Z" fill="none" stroke="'+(j%16<3?color:'#19213B')+'" stroke-width="'+(j%16<3?2.6:1.3)+'"/>';
  }
  el('art').innerHTML=art;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el('art').animate([{transform:'rotate(-12deg)'},{transform:'rotate(0)'}],{duration:480,easing:'ease-out'});
 }
 
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=!reduced.matches;
+const still=document.querySelector('#motion');
+function toggleMotion(value){
+ motion=value;
+ still.textContent=motion?'Pause motion':'Animate';
+ still.setAttribute('aria-pressed',String(!motion));
+}
+toggleMotion(motion);
+still.onclick=()=>toggleMotion(!motion);
+reduced.onchange=e=>toggleMotion(!e.matches);
+
 choose('astra');
+const rings=Array.from(el('art').children);
+let phase=0,previous=performance.now(),visible=true;
+new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(el('hero'));
+function drift(now){
+ requestAnimationFrame(drift);
+ const delta=Math.min(60,now-previous);previous=now;
+ if(!visible||!motion)return;
+ phase+=delta*.001;
+
+ rings.forEach((ring,j)=>{
+   const k=j/68;
+   const turn=4*Math.sin(phase*.47+k*3)+phase*1.6;
+   const scale=1+.016*Math.sin(phase*1.25-4*k);
+   ring.setAttribute('transform','rotate('+turn+') scale('+scale+')');
+ });
+}
+requestAnimationFrame(drift);
+
+el('human').onclick=()=>{
+ for(const id of names)el(id).setAttribute('aria-pressed','false');
+ el('human').setAttribute('aria-pressed','true');
+ el('score').hidden=true;
+ el('caption').innerHTML='One listener did it <b>23 times out of 30</b>. Guessing would average 15.';
+ el('hero').querySelector('small').textContent='Separate A/B test · Models matched a third clip';
+};
+el('human').click();
 const chart=el('chart');
 function curve(hits){
  // Short horizontal handles round the turns without exceeding either endpoint.
@@ -128,7 +168,7 @@ function curve(hits){
  }).join(' ');
 }
 chart.innerHTML='<svg id="plot" viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true">'+
- [0,16,32,48].map(y=>'<path d="M0 '+y+'H24" stroke="'+(y===32?'#bbb7ae':'#343435')+'" stroke-dasharray="'+(y===32?'5 5':'none')+'" vector-effect="non-scaling-stroke"/>').join('')+
+ [0,16,32,48].map(y=>'<path d="M0 '+y+'H24" stroke="'+(y===32?'#bbb7ae':'#394462')+'" stroke-dasharray="'+(y===32?'5 5':'none')+'" vector-effect="non-scaling-stroke"/>').join('')+
  names.map(id=>'<path class="series" stroke="'+colorOf(id)+'" d="'+curve(data.models[id].hits)+'"/>').join('')+'</svg>';
 for(const v of [64,48,32,16])chart.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="tick" style="top:'+((64-v)*220/48)+'px">'+v+'</span>');
 data.rates.forEach((r,j)=>{
@@ -145,4 +185,6 @@ data.rates.forEach((r,j)=>{
 });
 chart.querySelectorAll('button')[2].click();
 el('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv.join('\r\n')+'\r\n');
-</script></html>
+</script><style>.methodLink{font:600 13px Arial;padding:9px;color:#ffc21a;background:none;border:none;text-decoration:underline;text-underline-offset:4px}dialog{background:#19213b;color:#f3eee3;border:1px solid #53607e;border-radius:20px;padding:0 22px 18px;width:min(94vw,630px);max-height:85dvh;overscroll-behavior:contain}dialog::backdrop{backdrop-filter:blur(8px);background:#10142755}dialog p{font:16px/1.5 Arial;text-align:left;margin:12px 0;text-wrap:wrap}dialog h2{font:bold 26px Arial;letter-spacing:-.03em}dialog h3{font:bold 18px Arial;margin:24px 0 8px}dialog a,dialog strong,dialog h3{color:#ffc21a}dialog a{font:inherit;text-decoration:underline;border:none;padding:0}dialog .counts{font:14px/1.6 monospace;color:#cfd9ef;margin:3px 0}dialog form{background:#19213b;position:sticky;top:0;text-align:right;padding:10px 0}dialog button{color:#f3eee3;font-size:14px;border:1px solid #ffffff60;padding:8px 14px}</style>
+<dialog aria-labelledby="methodTitle"><form method="dialog"><button autofocus>Close ×</button></form><h2 id="methodTitle">Human listening reference</h2><p>The human figures come from one listener’s three saved A/B sessions on 15 March 2026. The external references below provide context only. No population average or hearing age was estimated.</p><h3>How the listener was tested</h3><p>Each round played two versions of the same passage in random order. The listener chose the lossless source, could replay the pair, and received feedback immediately. Each session stepped through ten AAC targets in ascending order. The three overlapping passages from one song began at 13, 15 and 17 seconds and lasted 10, 10 and 5 seconds respectively. The sessions scored 8, 9 and 6 out of 10. The player used 44.1 kHz output and 30 ms fades. The logs do not establish the playback device or Bluetooth codec. The surviving five-second AAC files were about 16 ms longer than the reference. Level matching was not enforced.</p><p class="counts">Target kbps · 64 · 80 · 96 · 112 · 128 · 160 · 192 · 224 · 256 · 320</p><p class="counts">Correct out of 3 · 3 · 3 · 3 · 2 · 3 · 2 · 2 · 2 · 2 · 1</p><p>Across all ten rates the listener scored <strong>23/30</strong>. The chart uses only the four rates shared with the earlier AI A/B pilot. One human answer moves a point by 33 percentage points. Lines connect observations and do not estimate a threshold.</p><h3>Which model results are comparable?</h3><p class="counts">Pick the original · 64 · 80 · 96 · 112 · Shared total</p><p class="counts">Human · 3/3 · 3/3 · 3/3 · 2/3 · 11/12</p><p class="counts">Astra · 25/32 · 21/32 · 20/32 · 21/32 · 87/128</p><p class="counts">Neon · 18/32 · 18/32 · 21/32 · 17/32 · 74/128</p><p>The December A/B pilot used four three-second excerpts per recording across eight recordings, at 24 kHz mono. The task was the same, but the material, playback and repetition differed. The main ABX score asks which source matches a third clip and excludes the human data. Both tasks have a 50% guessing baseline. There was no matched human ABX group.</p><h3>Further reading</h3><p><a href="https://www.itu.int/rec/R-REC-BS.1116/en" target="_blank" rel="noopener noreferrer">ITU-R BS.1116 ↗</a> describes controlled listening tests for subtle audio impairments. This informal pilot did not follow that standard.</p><p><a href="https://aes.org/publications/elibrary-page/?id=18457" target="_blank" rel="noopener noreferrer">Martin et al., AES Convention 141, paper 9653 (2016) ↗</a> studied a different MP3 task and discussed experience, genre and age as potential influences.</p><p><a href="https://www.iso.org/standard/42916.html" target="_blank" rel="noopener noreferrer">ISO 7029:2017 ↗</a> describes age-related hearing thresholds by frequency. These do not convert AAC matching accuracy into years.</p></dialog>
+<script>document.querySelectorAll('.methodLink').forEach(b=>b.onclick=()=>document.querySelector('dialog').showModal())</script></html>
