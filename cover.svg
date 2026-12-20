@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc">
+<title id="title">EarBench 01. Can AI hear compression?</title>
+<desc id="desc">Out of 768 trials, Astra matched 507, Neon 440 and Hydrogen 391. Chance predicts 384. Helium was missing audio.</desc>
+<defs><pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V12" stroke="#FF2E7E" stroke-width="4"/></pattern>
+<clipPath id="crop"><rect width="1080" height="510" rx="26"/></clipPath></defs>
+<g clip-path="url(#crop)" font-family="Arial, Helvetica, sans-serif" fill="#F3EEE3">
+<rect width="1080" height="510" fill="#0D0D0F"/>
+<rect width="1080" height="198" fill="#FFC21A"/><path fill="url(#stripes)" d="M615 -25Q790 12 846 96T1110 180V-20Z"/>
+<path fill="none" stroke="#0D0D0F" stroke-width="12" d="M700 -28Q774 105 932 68T1120 100"/>
+<text x="54" y="58" fill="#0D0D0F" font-size="21" font-weight="700" letter-spacing="3">EARBENCH   /   AAC 01</text>
+<text x="50" y="130" fill="#0D0D0F" font-size="58" font-weight="900" letter-spacing="-2.9">Can AI hear compression?</text>
+<text x="54" y="174" font-size="23" fill="#0D0D0F">Blind matching accuracy across 12 AAC bitrates</text>
+<g stroke="#393735" stroke-width="22" stroke-linecap="round"><path d="M256 246H860M256 314H860M256 382H860"/></g>
+<g stroke-width="22" stroke-linecap="round"><path stroke="#FFC21A" d="M256 246H654.74"/><path stroke="#FF2E7E" d="M256 314H602.04"/><path stroke="#F3EEE3" d="M256 382H563.51"/></g>
+<path stroke="#F3EEE3" stroke-width="3" stroke-dasharray="6 5" d="M558 211V411"/>
+<g font-size="32" font-weight="bold"><text x="53" y="257">Astra</text><text x="53" y="325">Neon</text><text x="53" y="393">Hydrogen</text></g>
+<g font-size="40" font-weight="bold" text-anchor="end"><text x="1023" y="259" fill="#FFC21A">66.0%</text><text x="1023" y="327" fill="#FF2E7E">57.3%</text><text x="1023" y="395" fill="#F3EEE3">50.9%</text></g>
+<g font-size="21" text-anchor="middle" fill="#CDC7BA"><text x="256" y="442">0%</text><text x="558" y="442">50% chance</text><text x="860" y="442">100%</text></g>
+<text x="54" y="483" font-size="19" fill="#CDC7BA">768 trials per completed run   ·   24 kHz mono   ·   Helium had no matching result</text>
+</g></svg>

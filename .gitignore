@@ -1,0 +1,8 @@
+__pycache__/
+*.wav
+*.flac
+*.m4a
+*.answers
+private/
+.env*
+key.json

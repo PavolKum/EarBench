@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EarBench · Blind listening</title>
+<style>body{background:#0D0D0F;color:#F3EEE3;font:18px/1.5 Arial;margin:10% auto;width:min(90%,560px)}h1{font-size:clamp(38px,7vw,68px);line-height:1;letter-spacing:-.05em}button,label,a{background:#FFC21A;color:#0D0D0F;font:bold 17px Arial;border:0;border-radius:32px;display:inline-block;padding:15px 20px;cursor:pointer;margin:4px 0}label{background:#FF2E7E}button:disabled{opacity:.42;cursor:default}input{max-width:100%;margin-top:5px}small{color:#CDC7BA}#status{color:#FFC21A}progress{width:100%;accent-color:#FFC21A}button:hover,label:hover{filter:brightness(.88)}</style>
+<main><a href="./index.html" style="background:none;color:#FFC21A;padding:0">← EarBench</a> / Local ABX<h1>Which clip<br>matches X?</h1>
+<p>Listen to A, B, then X. Pick the one that sounds like X. If unsure, guess. Use headphones at a comfortable volume.</p>
+<label for="files">Select the 800 WAVs from one ABX folder</label><br><input aria-label="Select 800 WAV files" type="file" id="files" multiple accept=".wav">
+<p><small>Optional resume file from this round</small><br><input type="file" aria-label="Restore answers from this pack" id="resume" accept=".answers"></p>
+<progress id="progress" max="800" value="0"></progress>
+<p id="status" role="status">No audio loaded. Files stay on this device.</p>
+<button id="play" disabled>Play A · B · X</button> <button id="a" disabled>A</button> <button id="b" disabled>B</button>
+<p><a id="save" download="earbench.answers" style="display:none">Save answers</a></p></main>
+<script>
+const $=id=>document.getElementById(id), player=new Audio();
+let clips=[], picks='', url, download;
+function lock(){ $('a').disabled=$('b').disabled=true }
+function update(){
+ $('files').disabled=!!picks && clips.length===800;
+ $('resume').disabled=!!picks;
+ player.pause(); lock(); URL.revokeObjectURL(url);
+ $('progress').value=picks.length;
+ $('play').disabled=clips.length!==800||picks.length===800;
+ $('status').textContent=picks.length===800?'Finished. Save your answers.':clips.length===800?'Trial '+(picks.length+1)+' of 800':'Choose files 000.wav through 799.wav.';
+ if(picks){
+ URL.revokeObjectURL(download);
+ $('save').href=download=URL.createObjectURL(new Blob([picks],{type:'text/plain'}));
+ $('save').style.display='inline-block';
+ }
+}
+$('files').onchange=e=>{
+ clips=Array.from(e.target.files).sort((a,b)=>a.name.localeCompare(b.name));
+ if(clips.length!==800||clips.some((f,i)=>f.name!==String(i).padStart(3,'0')+'.wav'))clips=[];
+ update();
+};
+$('resume').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const s=(await f.text()).trim();
+ if(!/^[AB]{1,800}$/.test(s)||picks){$('status').textContent='Use a valid saved file in a fresh tab.';return}
+ picks=s;update();
+};
+$('play').onclick=async()=>{
+ lock();$('play').disabled=true;$('files').disabled=$('resume').disabled=true;
+ url=URL.createObjectURL(clips[picks.length]);player.src=url;
+ try{await player.play()}catch{update();$('status').textContent='Cannot play this recording. Check the WAV file.'}
+};
+player.onended=()=>{if(player.src===url){$('a').disabled=$('b').disabled=false}};
+for(const id of ['a','b'])$(id).onclick=()=>{picks+=id.toUpperCase();update()};
+</script></html>

@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarBench · Can AI Hear Compression? · AAC 01</title>
+<meta name="description" content="Compare three AI listening runs across 12 AAC bitrates. Explore 768 blind trials per session and see where matching drops to chance.">
+<link rel="canonical" href="https://pavolkum.github.io/EarBench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can AI hear compression? · EarBench">
+<meta property="og:description" content="At 32 kbps Astra matched 64 of 64 clips. Explore what happened as the bitrate rose.">
+<meta property="og:url" content="https://pavolkum.github.io/EarBench/">
+<meta property="og:image" content="https://pavolkum.github.io/EarBench/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind AAC matching accuracy. Astra 66%, Neon 57.3%, Hydrogen 50.9%. Chance 50%.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@media(max-width:480px){.edition{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#0D0D0F;color:#F3EEE3;font:17px/1.45 Arial,sans-serif;--a:#FFC21A;--n:#FF2E7E;--mut:#C7C2B9}
+main{width:min(1120px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 0}small,header,footer,.label{font: bold 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+header b{font:900 24px Arial;letter-spacing:-1.6px;text-transform:none}header b:before{content:'◍';color:var(--a);margin-right:8px}
+section{padding:44px 0;border-top:1px solid #393735}h1,h2,p{margin:0}h1,h2{font-size:clamp(38px,6vw,78px);letter-spacing:-.05em;line-height:.96;font-weight:900}h2{font-size:clamp(32px,4vw,48px)}
+#hero{color:#0D0D0F;isolation:isolate;position:relative;overflow:hidden;padding:clamp(22px,4vw,56px);background:#FFC21A;border:none;border-radius:22px}
+#art{position:absolute;height:135%;right:-18%;top:-19%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+#hero p{max-width:49%;font-size:clamp(16px,1.8vw,22px);line-height:1.28}
+#score{font-weight:900;letter-spacing:-.058em;font-size:clamp(98px,15vw,184px);line-height:1.05;color:#FF2E7E;margin-left:-.055em}
+#score span{font-size:.52em;letter-spacing:-.06em;margin-left:.06em}
+button{color:inherit;background:transparent;border:1px solid #0D0D0F;font:inherit;font-weight:bold;cursor:pointer;border-radius:40px;padding:10px 19px;transition:background .18s,transform .18s}
+button:hover{background:#ffffff24}button:active{transform:scale(.97)}button[aria-pressed=true]{background:#0D0D0F;border-color:transparent;color:#FFC21A}
+nav{position:relative;z-index:2;display:flex;gap:8px;margin:26px 0 6px}#hero small{display:block;color:#0D0D0F;margin-top:22px}
+#chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;margin:32px 0 12px 26px;height:254px}
+#plot{position:absolute;inset:0;width:100%;height:220px;overflow:visible;pointer-events:none}
+#plot .series{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tick{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);color:var(--mut);font:12px monospace}
+.rate{position:relative;border:0;border-radius:4px;padding:0;display:flex;align-items:end;justify-content:center;color:var(--mut);font:13px/20px monospace}
+.rate:hover{background:#ffffff08}
+.rate[aria-pressed=true]{background:transparent;color:var(--a);font-weight:bold}
+.rate[aria-pressed=true]:before{content:'';position:absolute;top:-5px;height:230px;border-left:1px solid #ffffff50}
+.rate i{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #0D0D0F;transform:translateY(-50%);display:none}
+.rate[aria-pressed=true] i{display:block}
+@media(max-width:500px){#plot .series{stroke-width:2.2}.rate i{width:8px;height:8px}}
+p.note,footer,small{color:var(--mut)}.note{margin-top:14px;max-width:72ch}
+#readout{font-weight:bold;font-size:clamp(16px,2.4vw,24px);margin-top:22px}
+details{border-bottom:1px solid #393735}summary{cursor:pointer;padding:18px 0;font-weight:bold}summary:hover,a{color:var(--a)}details p{max-width:70ch;color:#DAD5CB;padding-bottom:22px}
+@media(max-width:750px){#art{height:94%;right:-39%;top:-4%;opacity:.68}#hero p{max-width:74%;text-shadow:none}#hero small{font-size:10px}header{font-size:10px}header b{font-size:20px}.rate{font-size:clamp(10px,2.8vw,11px)}nav button{padding:9px 14px;font-size:15px}.row{align-items:start;flex-direction:column}section{padding:30px 0}}
+@media(max-width:500px){#art{height:76%;right:-52%;top:6%;opacity:.52}#hero p{max-width:96%}header{letter-spacing:0}#chart{margin-top:16px}footer{font-size:10px}}
+body{--h:#F3EEE3}nav{flex-wrap:wrap}#caption{min-height:3.85em}
+#readout{display:flex;flex-wrap:wrap;gap:5px 20px}
+footer{flex-wrap:wrap} #hero small{margin-top:7px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:16px;text-align:right;padding:10px 6px;border-bottom:1px solid #393735}th:first-child{text-align:left}
+#results{padding-top:14px}.num{font-weight:bold;font-size:1.2em}.hero-tag{font-size:12px;letter-spacing:.1em;color:#0D0D0F;font-weight:bold;margin-bottom:15px}
+@media(max-width:750px){#art{right:-45%;height:86%}#hero p{max-width:85%}#caption{min-height:4em}}
+@media(max-width:500px){#art{top:-12%;height:75%;right:-54%;opacity:.48;mask-image:linear-gradient(90deg,transparent,#000 66%)}nav{gap:5px}nav button{padding:9px 10px;font-size:14px}#hero p{max-width:100%}#readout{gap:5px 12px;font-size:14px}#readout b{width:100%}th,td{font-size:14px;padding:9px 3px}#hero{padding:20px}#score{font-size:clamp(78px,23vw,110px)}}
+#hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#FFC21A 52%,#FFC21Ae6 54%,transparent 65%);pointer-events:none}
+@media(max-width:900px){#hero::before{background:linear-gradient(90deg,#FFC21A 53%,#FFC21Ae8 55%,transparent 75%)}}
+@media(max-width:500px){#hero::before{background:linear-gradient(90deg,#FFC21A 30%,transparent 98%)}}
+@media(max-width:365px){h1{font-size:32px}.hero-tag{font-size:10px}#art{opacity:.3}}
+#score span{color:#0D0D0F} @media(max-width:666px){#score{font-size:100px}}@media(max-width:365px){#score{font-size:78px;color:#0D0D0F}} nav button:hover:not([aria-pressed=true]){background:#0D0D0F18} nav button:focus-visible{outline:3px solid #0D0D0F;outline-offset:3px}</style>
+<main><header><b>EarBench</b><span style="display:flex;align-items:center;gap:18px"><span class="edition">01 / AAC · 19 DEC 2026</span><a id="repo" href="https://github.com/PavolKum/EarBench">GitHub ↗</a></span></header>
+<section id="hero"><svg id="art" viewBox="-320 -320 640 640" aria-hidden="true"></svg>
+<div class="hero-tag">AI MODEL BENCHMARK / 01</div><h1>Can AI hear<br>compression?</h1>
+<nav aria-label="Completed ABX runs"><button id="astra">Astra</button><button id="neon">Neon</button><button id="hydrogen">Hydrogen</button></nav>
+<div aria-live="polite"><div id="score"></div><p id="caption"></p></div>
+<small>Blind matching accuracy · Chance 50%</small></section>
+<section style="border:0"><div class="row"><h2>Where it gets hard</h2><small>Correct out of 64 · AAC kbps</small></div>
+<p class="note">Select a bitrate. The dashed line marks 32 correct guesses out of 64.</p>
+<div id="chart" role="group" aria-label="Matches per bitrate"></div><div id="readout" aria-live="polite"></div>
+<p class="note">At 32 kbps, Astra matched every clip. Across 112–192 kbps it matched 150 out of 320. Guessing would average 160.</p>
+<p class="note"><strong>Human reference</strong> · In a separate A/B test on one song, one listener picked the lossless clip <strong>23 of 30</strong> times. Chance predicts 15.</p></section>
+<section><h2>Check the pattern</h2>
+<p class="note">How often did the listener switch between A and B? The hidden answer switched 412 times in 799 transitions. A habit of alternating can obscure what a listener can hear.</p>
+<div id="results" class="tablewrap"><table><thead><tr><th>Session</th><th>Matches</th><th>Accuracy</th><th>Switches</th></tr></thead><tbody id="lines"></tbody></table></div>
+<p class="note">All sessions used low reasoning. Helium reported missing audio during matching. Its separate pitch check succeeded on 10 of 12 sweeps.</p></section>
+<section><h2>Behind the score</h2>
+<details><summary>How the blind test works</summary><p>Listen to A, B and X. One of the first two comes from the original recording and the other from its AAC encode. Which one matches X? Each bitrate contributes 64 trials. Another 32 trials use identical sources and never count.</p></details>
+<details><summary>Could the models rate sound quality?</summary><p>Astra rated the hidden original above a filtered control in 62 of 64 groups. Neon gave position C a perfect 100 in 43 groups. Hydrogen repeated one entire row of scores 59 times. Helium gave 575 of 576 AAC clips from 56 kbps upward a perfect score. These ratings stay separate from blind matching.</p></details>
+<details><summary>What the results leave open</summary><p>Eight recordings included related versions. The same excerpts recur. Models received 24 kHz mono files through their own audio paths. We have one completed matching run per reported session and no human comparison group. The result cannot establish a hearing age or a universal compression threshold.</p></details>
+<details><summary>All twelve bitrates</summary><div class="tablewrap"><table><thead><tr><th>kbps</th><th>Astra</th><th>Neon</th><th>Hydrogen</th></tr></thead><tbody id="byrate"></tbody></table></div><p>Correct matches out of 64 at each target rate.</p></details>
+</section>
+<footer><a href="METHODS.md">Protocol ↗</a><a href="RESULTS.md">Findings ↗</a><a href="listen.html">Player ↗</a><a href="#" id="csv" download="earbench-01.csv">Get CSV ↓</a></footer></main>
+<script type="application/json" id="measured">
+{"rates":[32,40,48,56,64,80,96,112,128,144,160,192],
+"models":{
+"astra":{"hits":[64,61,54,53,43,45,37,27,29,34,27,33],"switches":516,"sham":11,"tracks":[64,71,65,68,64,60,62,53]},
+"neon":{"hits":[62,50,30,41,35,35,30,28,30,31,38,30],"switches":696,"sham":9,"tracks":[60,57,46,58,54,54,57,54]},
+"hydrogen":{"hits":[41,31,30,26,32,36,23,36,28,36,35,37],"switches":672,"sham":21,"tracks":[45,48,44,52,51,44,52,55]}}}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+if(location.protocol==='https:' || location.protocol==='http:'){
+ for(const a of document.querySelectorAll('footer a[href$=".md"]')){
+   a.href=el('repo').href+'/blob/main/'+a.getAttribute('href');
+ }
+}
+const data=JSON.parse(el('measured').textContent),names=Object.keys(data.models);
+const colorOf=id=>'var(--'+id[0]+')';
+const csv=['aac_kbps,trials,astra_correct,neon_correct,hydrogen_correct'];
+for(const name of names){
+ const m=data.models[name];
+ m.correct=m.hits.reduce((a,b)=>a+b); m.accuracy=(100*m.correct/768).toFixed(1);
+ el('lines').insertAdjacentHTML('beforeend','<tr><th style="color:'+colorOf(name)+'">'+el(name).textContent+'</th><td>'+m.correct+'/768</td><td class="num">'+m.accuracy+'%</td><td>'+m.switches+'</td></tr>');
+ el(name).onclick=()=>choose(name);
+}
+el('lines').insertAdjacentHTML('beforeend','<tr><th>Helium</th><td>Missing</td><td>—</td><td>—</td></tr>');
+function choose(name){
+ const d=data.models[name],a=name==='astra',color='#FF2E7E';
+ el('hero').style.setProperty('--accent',color);
+ for(const id of names) el(id).setAttribute('aria-pressed',id===name);
+ el('score').innerHTML=d.accuracy+'<span>%</span>';
+ el('caption').textContent=el(name).textContent+' matched '+d.correct+' of 768 clips. '+({astra:'That’s 123 more than chance predicts.',neon:'48 of its 56 extra matches came at 32–40 kbps.',hydrogen:'That’s seven above chance, with frequent A/B alternation.'})[name];
+ let art='';
+ for(let j=0;j<68;j++){
+ let path='';
+ for(let k=0;k<=240;k++){
+ const t=k*Math.PI/120,r=42+j*3.1+(13+j*.34)*Math.cos(5*t+j*.038)+9*Math.sin(3*t-j*.075);
+ path+=(k?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1);
+ }
+ art+='<path d="'+path+'Z" fill="none" stroke="'+(j%16<3?color:'#0D0D0F')+'" stroke-width="'+(j%16<3?2.6:1.3)+'"/>';
+ }
+ el('art').innerHTML=art;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el('art').animate([{transform:'rotate(-12deg)'},{transform:'rotate(0)'}],{duration:480,easing:'ease-out'});
+}
+
+choose('astra');
+const chart=el('chart');
+function curve(hits){
+ // Short horizontal handles round the turns without exceeding either endpoint.
+ return hits.map((v,j)=>{
+   const x=2*j+1,y=64-v;
+   return j===0 ? 'M1 '+y : 'C'+(x-1.66)+' '+(64-hits[j-1])+' '+(x-.34)+' '+y+' '+x+' '+y;
+ }).join(' ');
+}
+chart.innerHTML='<svg id="plot" viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true">'+
+ [0,16,32,48].map(y=>'<path d="M0 '+y+'H24" stroke="'+(y===32?'#bbb7ae':'#343435')+'" stroke-dasharray="'+(y===32?'5 5':'none')+'" vector-effect="non-scaling-stroke"/>').join('')+
+ names.map(id=>'<path class="series" stroke="'+colorOf(id)+'" d="'+curve(data.models[id].hits)+'"/>').join('')+'</svg>';
+for(const v of [64,48,32,16])chart.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="tick" style="top:'+((64-v)*220/48)+'px">'+v+'</span>');
+data.rates.forEach((r,j)=>{
+ const b=document.createElement('button'),counts=names.map(id=>data.models[id].hits[j]);
+ csv.push([r,64,...counts].join(','));
+ el('byrate').insertAdjacentHTML('beforeend','<tr><th>'+r+'</th>'+counts.map(n=>'<td>'+n+'</td>').join('')+'</tr>');
+ b.className='rate'; b.setAttribute('aria-label',r+' kbps, '+names.map((id,k)=>id+' '+counts[k]).join(', ')+' out of 64');
+ b.innerHTML=counts.map((v,k)=>'<i style="background:'+colorOf(names[k])+';top:'+((64-v)*220/48)+'px"></i>').join('')+r;
+ b.onclick=()=>{
+ for(const item of chart.querySelectorAll('button'))item.setAttribute('aria-pressed',item===b);
+ el('readout').innerHTML='<b>'+r+' kbps</b>'+names.map((id,k)=>'<span style="color:'+colorOf(id)+'">'+el(id).textContent+' '+counts[k]+'</span>').join('');
+ };
+ el('chart').append(b);
+});
+chart.querySelectorAll('button')[2].click();
+el('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv.join('\r\n')+'\r\n');
+</script></html>
